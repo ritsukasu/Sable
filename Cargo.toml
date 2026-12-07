@@ -1,0 +1,41 @@
+[workspace]
+members = [
+    "crates/core",
+    "crates/io",
+    "apps/sable",
+    "apps/sable-cli",
+]
+resolver = "2"
+
+[workspace.package]
+version = "0.9.1"
+edition = "2021"
+rust-version = "1.85"
+license = "MIT"
+repository = "https://github.com/ritsukasu/sable"
+homepage = "https://github.com/ritsukasu/sable"
+authors = ["The Sable contributors"]
+
+[workspace.dependencies]
+sable-core = { path = "crates/core", version = "0.9.1" }
+sable-io = { path = "crates/io", version = "0.9.1" }
+anyhow = "1.0"
+thiserror = "2.0"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+log = "0.4"
+
+# A release build is what users download: optimise it properly.
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+
+# Editing is interactive: a debug build with slow pixel loops is unusable,
+# so dependencies (and our own pixel crates) keep optimisations on in dev.
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3

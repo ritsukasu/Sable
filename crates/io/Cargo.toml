@@ -1,0 +1,20 @@
+[package]
+name = "sable-io"
+description = "Image import and export, and the layered .sable project format."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+
+[dependencies]
+sable-core = { workspace = true }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "bmp", "gif", "tiff", "webp"] }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+ag-psd = "0.3.0"
+
+[dev-dependencies]
+tempfile = "3"

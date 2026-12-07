@@ -1,0 +1,23 @@
+[package]
+name = "sable-cli"
+description = "Headless batch processing for Sable, driving the same command engine as the app."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+
+[[bin]]
+name = "sable-cli"
+path = "src/main.rs"
+
+[dependencies]
+sable-core = { workspace = true }
+sable-io = { workspace = true }
+anyhow = { workspace = true }
+clap = { version = "4.5", features = ["derive"] }
+serde_json = { workspace = true }
+
+[dev-dependencies]
+tempfile = "3"

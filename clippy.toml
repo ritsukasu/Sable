@@ -1,0 +1,2 @@
+# Keep the public API honest about what it can fail on.
+avoid-breaking-exported-api = false

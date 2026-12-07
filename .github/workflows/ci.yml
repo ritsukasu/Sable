@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+env:
+  CARGO_TERM_COLOR: always
+  RUSTFLAGS: -D warnings
+
+jobs:
+  windows:
+    name: Windows
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - name: Formatting
+        run: cargo fmt --all --check
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets
+      - name: Tests
+        run: cargo test --workspace
+      - name: Smoke test the command-line tool
+        shell: pwsh
+        run: |
+          cargo run -p sable-cli -- sample "Still Life" -o smoke.png
+          if (-not (Test-Path smoke.png)) { throw "sable-cli did not write smoke.png" }
+          cargo run -p sable-cli -- convert smoke.png smoke.jpg
+          if ((Get-Item smoke.jpg).Length -lt 1000) { throw "smoke.jpg is too small" }
